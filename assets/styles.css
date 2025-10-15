@@ -1,0 +1,154 @@
+/* =========================================
+   Beautifine WiFi - Global Stylesheet
+   Author: Lutfi.Net
+   Description: Clean, modern, responsive UI
+========================================= */
+
+/* 🌸 Reset dasar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: #333;
+}
+
+/* 🌸 Card utama */
+.card {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+/* 🌸 Header Beautifine */
+.card h1 {
+  font-size: 1.8rem;
+  color: #222;
+  margin-bottom: 0.3rem;
+}
+
+.card small {
+  color: #777;
+  font-size: 0.95rem;
+}
+
+/* 🌸 Form login */
+form {
+  margin-top: 1.8rem;
+  text-align: left;
+}
+
+label {
+  font-weight: 500;
+  color: #444;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  transition: border-color 0.3s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #ff8fb1;
+  box-shadow: 0 0 0 3px rgba(255, 143, 177, 0.2);
+}
+
+/* 🌸 Tombol utama */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.2rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+/* 🌸 Warna tombol */
+.btn-primary {
+  background: #ff8fb1;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #ff648c;
+}
+
+.btn-success {
+  background: #4cd964;
+  color: #fff;
+}
+
+.btn-success:hover {
+  background: #37c250;
+}
+
+.btn-info {
+  background: #5ac8fa;
+  color: #fff;
+}
+
+.btn-info:hover {
+  background: #36b0e6;
+}
+
+/* 🌸 Alert error */
+.alert {
+  background: #ffe4e4;
+  color: #b30000;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-weight: 500;
+  border: 1px solid #ffb3b3;
+}
+
+/* 🌸 Footer kecil di bawah */
+.footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: #888;
+}
+
+.footer a {
+  color: #ff8fb1;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+/* 🌸 Responsive */
+@media (max-width: 480px) {
+  .card {
+    padding: 1.5rem;
+  }
+
+  .card h1 {
+    font-size: 1.5rem;
+  }
+}

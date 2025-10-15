@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lutfi.Net</title>
+    <link rel="icon" type="image/x-icon" href="logo.ico" />
+    <link rel="shortcut icon" href="logo.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="logo.ico" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: white;
+        color: black;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+      }
+      .container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+      img {
+        max-width: 5rem;
+      }
+
+      .login-container {
+        background: white;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+        width: 320px;
+        text-align: center;
+      }
+
+      h3 {
+        margin-bottom: 20px;
+        color: black;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: none;
+        border-radius: 6px;
+        outline: none;
+        background-color: #cccccc;
+      }
+
+      button {
+        width: 100%;
+        padding: 10px;
+        background: black;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background: rgb(161, 161, 161);
+        color: black;
+      }
+
+      .footer {
+        font-size: 12px;
+        color: #aaa;
+        margin-top: 10px;
+      }
+    </style>
+
+    <script type="text/javascript" src="md5.js"></script>
+    <script type="text/javascript">
+      function doLogin() {
+        var username = document.login.username.value;
+        var password = document.login.password.value;
+        var chapId = "$(chap-id)";
+        var chapChallenge = "$(chap-challenge)";
+        var linkLoginOnly = "$(link-login-only)";
+        var linkOrig = "$(link-orig)";
+        var error = "$(error)";
+        if (chapId && chapChallenge) {
+          document.sendin.username.value = username;
+          document.sendin.password.value = hexMD5(
+            chapId + password + chapChallenge
+          );
+          document.sendin.submit();
+          return false;
+        }
+        return true;
+      }
+    </script>
+  </head>
+
+  <body>
+    <div class="container">
+      <img src="logo.jpeg" alt="logo" />
+      <h1>Selamat Datang di Layanan Lutfi.Net</h1>
+      <div class="login-container">
+        <h3>Silahkan Masukkan kode voucher anda</h3>
+        <form
+          name="login"
+          action="$(link-login-only)"
+          method="post"
+          onSubmit="return doLogin()"
+        >
+          <input name="username" type="text" placeholder="Username" required />
+          <input
+            name="password"
+            type="password"
+            placeholder="Password"
+            required
+          />
+          <button type="submit">Login</button>
+        </form>
+
+        <form
+          name="sendin"
+          action="$(link-login-only)"
+          method="post"
+          style="display: none"
+        >
+          <input type="hidden" name="username" />
+          <input type="hidden" name="password" />
+          <input type="hidden" name="dst" value="$(link-orig)" />
+          <input type="hidden" name="popup" value="true" />
+        </form>
+
+        <div class="footer">© 2025 Lutfi.Net</div>
+      </div>
+    </div>
+  </body>
+</html>
